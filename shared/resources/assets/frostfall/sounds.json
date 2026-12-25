@@ -1,0 +1,66 @@
+{
+	"menu": {
+		"sounds": [
+			{
+				"name": "frostfall:menu",
+				"stream": true
+			}
+		]
+	},
+	"wind": {
+		"sounds": [
+			{
+				"name": "frostfall:wind",
+				"stream": true
+			}
+		]
+	},
+	"chimes": {
+		"sounds": [
+			{
+				"name": "frostfall:chimes",
+				"stream": false
+			}
+		]
+	},
+	"kill": {
+		"sounds": [
+			{
+				"name": "frostfall:kill",
+				"stream": false
+			}
+		]
+	},
+	"hit": {
+		"sounds": [
+			{
+				"name": "frostfall:hit",
+				"stream": false
+			}
+		]
+	},
+	"ui.tick": {
+		"sounds": [
+			{
+				"name": "frostfall:ui/tick",
+				"stream": false
+			}
+		]
+	},
+	"ui.close": {
+		"sounds": [
+			{
+				"name": "frostfall:ui/close",
+				"stream": false
+			}
+		]
+	},
+	"ui.door": {
+		"sounds": [
+			{
+				"name": "frostfall:ui/door",
+				"stream": false
+			}
+		]
+	}
+}
