@@ -21,7 +21,10 @@ tasks.withType(JavaCompile).configureEach {
 	options.encoding = 'UTF-8'
 }
 
-jar { from(rootProject.file('LICENSE')) }
+jar {
+	from(rootProject.file('LICENSE'))
+	from(rootProject.file('tools/fonts')) { include '*.txt'; into 'licenses' }
+}
 
 // "gradlew runClientGameTest" plays the game by itself and saves screenshots, see shared/gametest
 fabricApi {
