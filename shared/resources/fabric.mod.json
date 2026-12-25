@@ -1,0 +1,21 @@
+{
+	"schemaVersion": 1,
+	"id": "frostfall",
+	"version": "${version}",
+	"name": "Frostfall",
+	"description": "A cozy winter for your whole client: snow on every menu, aurora main menu, Christmas lights, frost, cosmetics and an advent calendar. Purely cosmetic. Made by neko aka 3jjq.",
+	"authors": ["neko aka 3jjq"],
+	"license": "MIT",
+	"icon": "assets/frostfall/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["dev.neko.frostfall.compat.Entry"]
+	},
+	"mixins": ["frostfall.mixins.json"],
+	"depends": {
+		"fabricloader": ">=${loader}",
+		"minecraft": "${minecraft}",
+		"java": ">=${java}",
+		"fabric-api": "*"
+	}
+}
