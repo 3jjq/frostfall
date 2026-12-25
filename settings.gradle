@@ -1,0 +1,16 @@
+pluginManagement {
+	repositories {
+		maven { url = 'https://maven.fabricmc.net/' }
+		mavenCentral()
+		gradlePluginPortal()
+	}
+	plugins {
+		id 'net.fabricmc.fabric-loom' version loom_version
+		id 'net.fabricmc.fabric-loom-remap' version loom_version
+	}
+}
+
+rootProject.name = 'frostfall'
+include ':1.21.11', ':26.4'
+project(':1.21.11').projectDir = file('versions/1.21.11')
+project(':26.4').projectDir = file('versions/26.4')
