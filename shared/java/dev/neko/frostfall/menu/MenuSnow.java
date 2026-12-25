@@ -1,5 +1,6 @@
 package dev.neko.frostfall.menu;
 
+import dev.neko.frostfall.compat.Game;
 import dev.neko.frostfall.config.Features;
 import dev.neko.frostfall.gfx.Canvas;
 import java.util.ArrayList;
@@ -42,7 +43,7 @@ public final class MenuSnow {
 		List<SnowField.Edge> edges = new ArrayList<>();
 		if (Features.MENU_SNOW.piles.on) {
 			for (AbstractWidget w : widgets) {
-				if (!(w instanceof AbstractButton) || !w.visible || w.getHeight() > 24) continue;
+				if (!(w instanceof AbstractButton) || !Game.visible(w) || w.getHeight() > 24) continue;
 				Pile pile = PILES.computeIfAbsent(w, k -> new Pile());
 				pile.grow(w.getWidth(), Math.min(Features.MENU_SNOW.pileHeight.get(), 9), dt);
 				if (w.isHovered()) pile.shake(FIELD, w.getX(), w.getY(), Math.min(dt * 14, 1));
@@ -57,7 +58,7 @@ public final class MenuSnow {
 	public static void front(Canvas c, Screen screen) {
 		if (!active(screen)) return;
 		PILES.forEach((w, pile) -> {
-			if (w.visible) pile.draw(c, w.getX(), w.getY(), 0xF5FFFFFF);
+			if (Game.visible(w)) pile.draw(c, w.getX(), w.getY(), 0xF5FFFFFF);
 		});
 		FIELD.drawPowder(c);
 		if (!(screen instanceof AbstractContainerScreen)) FIELD.draw(c, 0.6f, 1.1f);

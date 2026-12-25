@@ -29,6 +29,7 @@ public final class Ambience {
 
 	public static void tick() {
 		var mc = Minecraft.getInstance();
+		if (!mc.isGameLoadFinished()) return; // sounds are not there yet
 		var sounds = mc.getSoundManager();
 		if (wind() > 0 && (wind == null || !sounds.isActive(wind))) sounds.play(wind = new Loop("wind", SoundSource.AMBIENT, Ambience::wind));
 		if (music() > 0) {

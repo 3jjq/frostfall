@@ -34,10 +34,9 @@ public final class Tour implements FabricClientGameTest {
 	public void runTest(ClientGameTestContext context) {
 		ctx = context;
 		ctx.runOnClient(mc -> logic());
+		ctx.runOnClient(mc -> mc.options.guiScale().set(2));
 		ctx.getInput().resizeWindow(1600, 900);
 		ctx.runOnClient(mc -> {
-			mc.options.guiScale().set(2);
-			mc.resizeDisplay();
 			mc.options.pauseOnLostFocus = false;
 			Game.open(new TitleScreen());
 		});
@@ -147,9 +146,9 @@ public final class Tour implements FabricClientGameTest {
 			server.runCommand("gamerule send_command_feedback false");
 			server.runCommand("gamerule advance_time false");
 			server.runCommand("weather clear 999999");
-			server.runCommand("execute positioned " + snow.getX() + " 100 " + snow.getZ() + " run spreadplayers ~ ~ 0 24 false @a");
+			server.runCommand("execute positioned " + snow.getX() + " 100 " + snow.getZ() + " run spreadplayers ~ ~ 0 6 false @a");
 			ctx.waitTicks(20);
-			game.getClientWorld().waitForChunksRender();
+			ctx.waitFor(mc -> mc.levelRenderer.hasRenderedAllSections(), 1200);
 			mouse(0.5, 0.5);
 			ctx.runOnClient(mc -> {
 				Game.open(null);
@@ -157,7 +156,7 @@ public final class Tour implements FabricClientGameTest {
 				mc.player.setXRot(6);
 			});
 			rest(7);
-			check(ctx.computeOnClient(mc -> Climate.cold), "snowy biome is cold");
+			check(ctx.computeOnClient(mc -> Climate.cold), "snowy biome is cold, was in " + Climate.biome + " at " + ctx.computeOnClient(mc -> mc.player.blockPosition()));
 			shot("world");
 			if (wants("walk")) walk();
 			if (wants("cosmetics")) cosmetics();
@@ -224,6 +223,7 @@ public final class Tour implements FabricClientGameTest {
 		for (int i = 0; i < 3; i++) {
 			int style = i;
 			ctx.runOnClient(mc -> {
+				Features.ADVENT.unlockAll = true;
 				Features.HITS.style.set(style == 0 ? 0 : style == 1 ? 3 : 2);
 				Features.KILLS.style.set(style);
 			});

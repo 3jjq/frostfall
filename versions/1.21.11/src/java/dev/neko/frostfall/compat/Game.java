@@ -1,6 +1,7 @@
 package dev.neko.frostfall.compat;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
 import net.minecraft.client.renderer.rendertype.RenderType;
@@ -26,5 +27,9 @@ public final class Game {
 
 	public static RenderType cutout(Identifier texture) {
 		return RenderTypes.entityCutoutNoCull(texture);
+	}
+
+	public static boolean visible(AbstractWidget widget) {
+		return widget.visible;
 	}
 }
